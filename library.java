@@ -191,7 +191,7 @@ public List<Book> getAllBooksByAuthor(String searchAuthor){
                     }
                     break;
                 case "6":
-                    System.out.print("Author's full name: ");
+                    System.out.print("Author's name: ");
                     printBooks(library.getAllBooksByAuthor(input.nextLine().trim()));
                     break;
                 case "7":
