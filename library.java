@@ -12,11 +12,11 @@
  *
  * @date 12/12/2026
  */
-import java.util.Scanner;
-import java.util.ArrayList;
-import java.util.List;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 import java.util.Set;
 
 public class library {
@@ -29,25 +29,26 @@ public class library {
         this.books = new ArrayList<>();
     }   
 //--------------------methods---------------------------
-    public static void LoadBooks(String filename) throws FileNotFoundException {
-        try (Scanner scanner = new Scanner(new File(filename))) {
-            while (scanner.hasNextLine()) {
-                String[] fields = scanner.nextLine().split(",", -1);
+  public void loadBooks(String filename) {
+    try (Scanner scanner = new Scanner(new File(filename), "UTF-8")) {
+        int count = Integer.parseInt(scanner.nextLine().trim());
 
-                if (fields.length != 4) {
-                    throw new IllegalArgumentException("Expected 4 fields per book, got " + fields.length);
-                }
+        for (int i = 0; i < count; i++) {
+            int id = Integer.parseInt(scanner.nextLine().trim());
+            String title = scanner.nextLine().trim();
+            String author = scanner.nextLine().trim();
 
-                List<String> keywords = new ArrayList<>();
-                if (!fields[3].isEmpty()) {
-                    for (String keyword : fields[3].split(";")) {
-                        keywords.add(keyword.trim());
-                    }
-                }
-                Book newBook = new Book(fields[0].trim(), fields[1].trim(), Integer.parseInt(fields[2].trim()), keywords);
+            List<String> keywords = new ArrayList<>();
+            for (String keyword : scanner.nextLine().split(",")) {
+                keywords.add(keyword.trim());
             }
+
+            books.add(new Book(title, author, id, keywords));
         }
+    } catch (FileNotFoundException e) {
+        System.out.println("Could not find the file: " + filename);
     }
+}
     public List<Book> getAllBooks() {
     return new ArrayList<>(books);
     }
@@ -69,18 +70,76 @@ public class library {
         }
         return new ArrayList<>(Set.copyOf(all));
     }
-    public static void getAllBooksByAuthor(String author) {
+public List<Book> getAllBooksByAuthor(String searchAuthor){
+        List<Book> matchingBooks = new ArrayList<>();
 
+        String lowercaseAuthor = searchAuthor.toLowerCase();
+
+        for (int i = 0; i<books.size(); i++){
+            if(books.get(i).getAuthor().toLowerCase().contains(lowercaseAuthor)){
+                matchingBooks.add(books.get(i));
+            }
+        }
+
+        return matchingBooks;
     }
-    public static void getAllBooksWithKeyword(String keyword) {
 
-    }
-    public static void getAllBooksWithTitleLike(String title) {
+    public List<Book> getAllBooksWithKeyword(String searchKeyword){
+        List<Book> matchingBooks = new ArrayList<>();
 
-    }
+        String lowercaseKeyword = searchKeyword.toLowerCase();
 
+        for (int i = 0; i<books.size(); i++){
+            List<String> bookKeywords = books.get(i).getKeywords();
+            for (int j = 0; j<bookKeywords.size(); j++){
+                if(bookKeywords.get(j).toLowerCase().contains(searchKeyword)){
+                    matchingBooks.add(books.get(i));
+                }
+            }
  
+        }
+
+        return matchingBooks;
+    }
+
+    public List<Book> getAllBooksWithTitleLike(String searchTitle){
+        List<Book> matchingBooks = new ArrayList<>();
+
+        String lowercaseTitle = searchTitle.toLowerCase();
+
+        for (int i = 0; i<books.size(); i++){
+            if(books.get(i).getTitle().toLowerCase().contains(lowercaseTitle)){
+                matchingBooks.add(books.get(i));
+            }
+        }
+
+        return matchingBooks;
+    }
+
+     private static void printBooks(List<Book> results) {
+        if (results.isEmpty()) {
+            System.out.println("No books found.");
+        }
+        for (Book book : results) {
+            System.out.println(book);
+        }
+    }
   
+    private static Book askForBook(Scanner input, library library) { 
+        System.out.print("Book id: ");
+        try {
+            int id = Integer.parseInt(input.nextLine().trim());
+            Book book = library.getBookById(id);
+            if (book == null) {
+                System.out.println("No book has that id.");
+            }
+            return book;
+        } catch (NumberFormatException e) {
+            System.out.println("The id must be a whole number.");
+            return null;
+        }
+    }
+
 
     //--------------------main method---------------------------
      public static void main(String[] args) {
@@ -106,7 +165,7 @@ public class library {
             switch (choice) {
                 case "1":
                     System.out.print("File name: ");
-                    library.LoadBooks(input.nextLine().trim());
+                    library.loadBooks(input.nextLine().trim());
                     System.out.println("Books in library: " + library.getAllBooks().size());
                     break;
                 case "2":
@@ -151,4 +210,4 @@ public class library {
                 }
             }
         }
-    }
+    }   
