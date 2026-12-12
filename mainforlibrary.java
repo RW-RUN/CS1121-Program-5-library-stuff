@@ -7,27 +7,27 @@
  * @date 12/12/2026
  */
 
-public static void main(String[] args) {
-    Scanner input = new Scanner(System.in);
-    Library library = new Library();
-    boolean running = true;
+ public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        LibraryAI library = new LibraryAI();
+        boolean running = true;
 
-    while (running) {
+        while (running) {
             System.out.println();
-            System.out.println("1. Load a file containing books");
+            System.out.println("1. Load books from file");
             System.out.println("2. Show books");
-            System.out.println("3. Remove a book");
-            System.out.println("4. Search by id");
-            System.out.println("5. Show keywords");
+            System.out.println("3. Remove book");
+            System.out.println("4. Show keywords");
+            System.out.println("5. Search by id");
             System.out.println("6. Search by author");
             System.out.println("7. Search by keyword");
             System.out.println("8. Search by title");
             System.out.println("0. Quit");
-            System.out.print("Please Enter Your Choice: ");
+            System.out.print("Choice: ");
 
             String choice = input.nextLine().trim();
 
-             switch (choice) {
+            switch (choice) {
                 case "1":
                     System.out.print("File name: ");
                     library.loadBooks(input.nextLine().trim());
@@ -72,6 +72,7 @@ public static void main(String[] args) {
                     break;
                 default:
                     System.out.println("Please enter a number from 0 to 8.");
+
 
 
 
