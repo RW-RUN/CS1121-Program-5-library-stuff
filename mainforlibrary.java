@@ -9,7 +9,7 @@
 
  public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        LibraryAI library = new LibraryAI();
+        Library library = new Library();
         boolean running = true;
 
         while (running) {
