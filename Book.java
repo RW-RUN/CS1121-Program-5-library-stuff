@@ -51,9 +51,8 @@ public void setKeywords(List<String> keywords) {
     this.keywords = keywords;
 }
 
-
-
-
-
-
+@Override
+public String toString() {
+    return id + ": " + title + " by " + author + " " + keywords;
+}
 }
